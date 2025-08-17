@@ -1,0 +1,54 @@
+student-management-backend/
+├── src/
+│   ├── config/                     # Environment & app configuration
+│   │   ├── index.ts                # Load env vars, DB URIs, port
+│   │   └── logger.ts               # Winston or similar logger setup
+│   │
+│   ├── controllers/                # HTTP handlers—glue between req/res & services
+│   │   ├── StudentController.ts
+│   │   └── index.ts
+│   │
+│   ├── services/                   # Business logic, async calls, orchestration
+│   │   ├── StudentService.ts
+│   │   └── index.ts
+│   │
+│   ├── repositories/               # Data‑access layer, talk to Mongo via Mongoose
+│   │   ├── StudentRepository.ts
+│   │   └── index.ts
+│   │
+│   ├── models/                     # Mongoose schemas & TypeScript interfaces
+│   │   ├── Student.ts
+│   │   └── index.ts
+│   │
+│   ├── dtos/                       # Data Transfer Objects (request/response models)
+│   │   ├── StudentCreateDTO.ts
+│   │   ├── StudentUpdateDTO.ts
+│   │   └── StudentResponseDTO.ts
+│   │
+│   ├── routes/                     # Express routers wiring paths to controllers
+│   │   ├── studentRoutes.ts
+│   │   └── index.ts
+│   │
+│   ├── middleware/                 # Error handlers, auth guards, validation
+│   │   ├── errorHandler.ts
+│   │   └── validateDTO.ts
+│   │
+│   ├── utils/                      # Helpers (e.g. catchAsync, formatters)
+│   │   └── catchAsync.ts
+│   │
+│   ├── di/                         # Dependency‑injection container setup
+│   │   ├── container.ts            # Wire up services ↔ repositories
+│   │   └── types.ts                # Identifier tokens
+│   │
+│   ├── app.ts                      # App bootstrap (create express app, apply middleware)
+│   └── server.ts                   # Start server, connect to DB
+│
+├── tests/                          # Unit & integration tests
+│   ├── controllers/
+│   ├── services/
+│   └── repositories/
+
+├── .env.example                    # Template for env vars
+├── tsconfig.json                   # TypeScript compiler options
+├── package.json
+└── README.md
